@@ -1,8 +1,10 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   OneToMany,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
   type Relation,
 } from 'typeorm';
 import { Song } from '../../songs/entities/song.entity.js';
@@ -18,9 +20,16 @@ export class Artist {
   @OneToMany(() => Song, (song) => song.artist)
   songs: Relation<Song[]>;
 
-  @Column({ name: 'created_at', type: 'timestamptz', update: false })
+  @CreateDateColumn({
+    name: 'created_at',
+    type: 'timestamptz',
+    update: false,
+  })
   createdAt: Date;
 
-  @Column({ name: 'updated_at', type: 'timestamptz' })
+  @UpdateDateColumn({
+    name: 'updated_at',
+    type: 'timestamptz',
+  })
   updatedAt: Date;
 }

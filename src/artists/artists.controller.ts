@@ -1,9 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
 import { ArtistsService } from './artists.service.js';
 import { CreateArtistDto } from './dto/create-artist.dto.js';
-import { UpdateArtistDto } from './dto/update-artist.dto.js';
 
-@Controller('artists')
+@Controller('api/v1/artists')
 export class ArtistsController {
   constructor(private readonly artistsService: ArtistsService) {}
 
@@ -19,16 +18,11 @@ export class ArtistsController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.artistsService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateArtistDto: UpdateArtistDto) {
-    return this.artistsService.update(+id, updateArtistDto);
+    return this.artistsService.findOne(id);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.artistsService.remove(+id);
+    return this.artistsService.remove(id);
   }
 }
