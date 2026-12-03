@@ -2,9 +2,13 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinColumn,
+  ManyToOne,
   PrimaryGeneratedColumn,
+  type Relation,
   UpdateDateColumn,
 } from 'typeorm';
+import { Artist } from '../../artists/entities/artist.entity.js';
 
 @Entity({ name: 'songs' })
 export class Song {
@@ -17,8 +21,12 @@ export class Song {
   @Column({ type: 'text' })
   title: string;
 
-  @Column({ type: 'text' })
-  artist: string;
+  @ManyToOne(() => Artist, (artist) => artist.songs, {
+    nullable: false,
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({ name: 'artist_id' })
+  artist: Relation<Artist>;
 
   @Column({ name: 'original_key', type: 'text', nullable: true })
   originalKey: string;

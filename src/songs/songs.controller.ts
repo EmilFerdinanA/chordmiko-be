@@ -1,9 +1,17 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { SongsService } from './songs.service.js';
 import { CreateSongDto } from './dto/create-song.dto.js';
 import { UpdateSongDto } from './dto/update-song.dto.js';
 
-@Controller('songs')
+@Controller('api/v1/songs')
 export class SongsController {
   constructor(private readonly songsService: SongsService) {}
 

@@ -6,6 +6,7 @@ import configuration from './config/configuration.js';
 import databaseConfig from './config/database.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { SongsModule } from './songs/songs.module.js';
+import { ArtistsModule } from './artists/artists.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,8 @@ import { SongsModule } from './songs/songs.module.js';
     }),
 
     SongsModule,
+
+    ArtistsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
