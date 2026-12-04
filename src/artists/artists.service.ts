@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateArtistDto } from './dto/create-artist.dto.js';
-import { UpdateArtistDto } from './dto/update-artist.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Artist } from './entities/artist.entity.js';
+import { QueryArtistDto } from './dto/query-artist.dto.js';
 
 @Injectable()
 export class ArtistsService {
@@ -17,8 +17,32 @@ export class ArtistsService {
     return this.artistsRepository.save(artist);
   }
 
-  findAll(): Promise<Artist[]> {
-    return this.artistsRepository.find();
+  async findAll(query: QueryArtistDto) {
+    const { page, limit, skip, name } = query;
+
+    const qb = this.artistsRepository.createQueryBuilder('artist');
+
+    if (name) {
+      qb.where('artist.name ILIKE :name', {
+        name: `%${name}%`,
+      });
+    }
+
+    const [data, total] = await qb
+      .orderBy('artist.createdAt', 'DESC')
+      .limit(limit)
+      .offset(skip)
+      .getManyAndCount();
+
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
   }
 
   findOne(id: string): Promise<Artist | null> {

@@ -1,11 +1,38 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateSongDto } from './dto/create-song.dto.js';
 import { UpdateSongDto } from './dto/update-song.dto.js';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Song } from './entities/song.entity.js';
+import { Repository } from 'typeorm';
+import { Artist } from '../artists/entities/artist.entity.js';
 
 @Injectable()
 export class SongsService {
-  create(createSongDto: CreateSongDto) {
-    return 'This action adds a new song';
+  constructor(
+    @InjectRepository(Song)
+    private songRepository: Repository<Song>,
+
+    @InjectRepository(Artist)
+    private artistRepository: Repository<Artist>,
+  ) {}
+
+  async create(createSongDto: CreateSongDto) {
+    const artist = await this.artistRepository.findOneBy({
+      id: createSongDto.artistId,
+    });
+
+    if (!artist) {
+      throw new NotFoundException('Artist not found');
+    }
+
+    const song = this.songRepository.create({
+      slug: createSongDto.slug,
+      title: createSongDto.title,
+      originalKey: createSongDto.originalKey,
+      content: createSongDto.content,
+      artist,
+    });
+    return this.songRepository.save(song);
   }
 
   findAll() {

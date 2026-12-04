@@ -1,6 +1,15 @@
-import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Query,
+} from '@nestjs/common';
 import { ArtistsService } from './artists.service.js';
 import { CreateArtistDto } from './dto/create-artist.dto.js';
+import { QueryArtistDto } from './dto/query-artist.dto.js';
 
 @Controller('api/v1/artists')
 export class ArtistsController {
@@ -12,8 +21,8 @@ export class ArtistsController {
   }
 
   @Get()
-  findAll() {
-    return this.artistsService.findAll();
+  findAll(@Query() query: QueryArtistDto) {
+    return this.artistsService.findAll(query);
   }
 
   @Get(':id')

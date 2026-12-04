@@ -22,7 +22,6 @@ import { ArtistsModule } from './artists/artists.module.js';
     }),
 
     SongsModule,
-
     ArtistsModule,
   ],
   controllers: [AppController],
